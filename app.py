@@ -161,7 +161,7 @@ st.dataframe(pred_df)
 # ----------------------------------------------------------
 st.subheader("📊 Prediction Comparison Chart")
 
-fig, ax = plt.subplots(figsize=(8, 4))
+fig, ax = plt.subplots(figsize=(8, 2))
 ax.bar(pred_df["Model"], pred_df["Prediction"].astype("category").cat.codes)
 ax.set_ylabel("Predicted Class (Encoded)")
 ax.set_title("Comparison Across Models")
@@ -173,10 +173,10 @@ st.pyplot(fig)
 # ----------------------------------------------------------
 st.subheader("📈 Model Performance Visualizations")
 
-img_files = sorted([img for img in os.listdir("outputs") if img.endswith(".png")])
+img_files = sorted([img for img in os.listdir("./src/outputs/") if img.endswith(".png")])
 
 cols = st.columns(2)
 
-for i, img in enumerate(img_files):
-    with cols[i % 2]:
-        st.image(f"outputs/{img}", caption=img)
+# for i, img in enumerate(img_files):
+#     with cols[i % 2]:
+#         st.image(f"outputs/{img}", caption=img)

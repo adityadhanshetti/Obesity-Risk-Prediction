@@ -1,0 +1,4 @@
+.venv
+.venv-1
+src/__pycache__
+src/models/__pycache__
