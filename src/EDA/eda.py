@@ -10,11 +10,10 @@ sns.set(style="whitegrid")
 
 DATASET_PATH = "../../data/raw/obesity_data.csv"
 
-# 2️⃣ Load Data
 df = pd.read_csv(DATASET_PATH)
 
 # =====================================================
-# 1️⃣ BASIC DATASET CHECKS
+# BASIC DATASET CHECKS
 # =====================================================
 print("\n===== SHAPE OF DATASET =====")
 print(df.shape)
@@ -32,7 +31,7 @@ print("\n===== DUPLICATES =====")
 print(df.duplicated().sum())
 
 # =====================================================
-# 2️⃣ TARGET VARIABLE ANALYSIS
+# TARGET VARIABLE ANALYSIS
 # =====================================================
 # Re-naming the target column 'NObeyesdad' to 'Obesity Level' for clear understanding
 df.rename(columns={"NObeyesdad": "Obesity Level"}, inplace=True)
@@ -59,7 +58,7 @@ plt.savefig("../EDA/plots/class-distribution.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # =====================================================
-# 3️⃣ NUMERICAL FEATURE ANALYSIS
+# NUMERICAL FEATURE ANALYSIS
 # =====================================================
 
 num_cols = df.select_dtypes(include=np.number).columns.tolist()
@@ -71,28 +70,28 @@ print("\n===== SUMMARY STATISTICS =====")
 print(df[num_cols].describe())
 
 # 📊 Pairplot (shows relationship between features & target)
-# sns.pairplot(df[num_cols + [target_col]], hue=target_col, diag_kind="kde")
-# plt.show()
+sns.pairplot(df[num_cols + [target_col]], hue=target_col, diag_kind="kde")
+plt.show()
 
 # 📊 Boxplot for outlier detection
-# plt.figure(figsize=(15,6))
-# df[num_cols].boxplot()
-# plt.title("Numerical Features Outlier Detection")
-# plt.xticks(rotation=90)
-# plt.savefig("../EDA/plots/Numerical-Features-Outlier-Detection", dpi=500, bbox_inches="tight")
-# plt.show()
+plt.figure(figsize=(15,6))
+df[num_cols].boxplot()
+plt.title("Numerical Features Outlier Detection")
+plt.xticks(rotation=90)
+plt.savefig("../EDA/plots/Numerical-Features-Outlier-Detection", dpi=500, bbox_inches="tight")
+plt.show()
 
     
 # 📊 Distribution plots
-# for col in num_cols:
-#     plt.figure(figsize=(6,4))
-#     sns.histplot(df[col], kde=True, bins=30)
-#     plt.title(f"Distribution of {col}")
-#     plt.savefig(f"../EDA/plots/distribution-plots/{col}-distribution", dpi=500, bbox_inches="tight")
-#     plt.show()
+for col in num_cols:
+    plt.figure(figsize=(6,4))
+    sns.histplot(df[col], kde=True, bins=30)
+    plt.title(f"Distribution of {col}")
+    plt.savefig(f"../EDA/plots/distribution-plots/{col}-distribution", dpi=500, bbox_inches="tight")
+    plt.show()
 
 # =====================================================
-# 4️⃣ CATEGORICAL FEATURE ANALYSIS
+# CATEGORICAL FEATURE ANALYSIS
 # =====================================================
 
 cat_cols = df.select_dtypes(include=['object']).columns.tolist()
@@ -103,19 +102,19 @@ if target_col in cat_cols:
 print("\n===== CATEGORICAL COLUMNS =====")
 print(cat_cols)
 
-# for col in cat_cols:
-#     print(f"\n===== {col} VALUE COUNTS =====")
-#     print(df[col].value_counts())
+for col in cat_cols:
+    print(f"\n===== {col} VALUE COUNTS =====")
+    print(df[col].value_counts())
 
-#     # 📊 Countplot
-#     plt.figure(figsize=(7,4))
-#     sns.countplot(data=df, x=col, palette="magma")
-#     plt.title(f"Distribution of {col}")
-#     plt.xticks(rotation=45)
-#     plt.show()
+    # 📊 Countplot
+    plt.figure(figsize=(7,4))
+    sns.countplot(data=df, x=col, palette="magma")
+    plt.title(f"Distribution of {col}")
+    plt.xticks(rotation=45)
+    plt.show()
 
 # =====================================================
-# 5️⃣ CORRELATION ANALYSIS
+# CORRELATION ANALYSIS
 # =====================================================
 
 plt.figure(figsize=(12,10))
@@ -127,7 +126,7 @@ plt.savefig("../EDA/plots/Correlation-Heatmap-before-BMI.png", dpi=300, bbox_inc
 plt.show()
 
 # =====================================================
-# 6️⃣ OUTLIER ANALYSIS USING IQR
+# OUTLIER ANALYSIS USING IQR
 # =====================================================
 print("\n===== OUTLIER ANALYSIS (IQR) =====")
 
@@ -140,58 +139,58 @@ for col in num_cols:
     print(f"{col}: {len(outliers)} outliers")
 
 # =====================================================
-# 7️⃣ MISSING VALUE VISUALIZATION
+# MISSING VALUE VISUALIZATION
 # =====================================================
 
-# plt.figure(figsize=(10,6))
-# sns.heatmap(df.isnull(), cbar=False)
-# plt.title("Missing Values Heatmap")
-# plt.show()
+plt.figure(figsize=(10,6))
+sns.heatmap(df.isnull(), cbar=False)
+plt.title("Missing Values Heatmap")
+plt.show()
 
 # =====================================================
-# 8️⃣ FEATURE VS TARGET (IMPORTANT FOR MULTICLASS)
+# FEATURE VS TARGET (IMPORTANT FOR MULTICLASS)
 # =====================================================
 
 # # 📊 Numerical vs Target box plots
-# for col in num_cols:
-#     plt.figure(figsize=(7,4))
-#     sns.boxplot(data=df, x=target_col, y=col, palette="Set2")
-#     plt.title(f"{col} vs {target_col}")
-#     plt.savefig(f"../EDA/plots/Numerical-vs-Target-box-plots/{col}-VS-obesity-level", dpi=300, bbox_inches="tight")
-#     plt.show()
+for col in num_cols:
+    plt.figure(figsize=(7,4))
+    sns.boxplot(data=df, x=target_col, y=col, palette="Set2")
+    plt.title(f"{col} vs {target_col}")
+    plt.savefig(f"../EDA/plots/Numerical-vs-Target-box-plots/{col}-VS-obesity-level", dpi=300, bbox_inches="tight")
+    plt.show()
 
 # # 📊 Categorical vs Target
-# for col in cat_cols:
-#     plt.figure(figsize=(7,4))
-#     sns.countplot(data=df, x=col, hue=target_col)
-#     plt.title(f"{col} vs {target_col}")
-#     plt.xticks(rotation=45)
-#     plt.savefig(f"../EDA/plots/Categorical-vs-Target-count-plots/{col}-VS-obesity-level", dpi=300, bbox_inches="tight")   
-#     plt.show()
+for col in cat_cols:
+    plt.figure(figsize=(7,4))
+    sns.countplot(data=df, x=col, hue=target_col)
+    plt.title(f"{col} vs {target_col}")
+    plt.xticks(rotation=45)
+    plt.savefig(f"../EDA/plots/Categorical-vs-Target-count-plots/{col}-VS-obesity-level", dpi=300, bbox_inches="tight")   
+    plt.show()
 
 # ====== Bar plots (mean of numerical features per target) ======
-# for col in num_cols:
-#     plt.figure(figsize=(8,5))
-#     means = df.groupby(target_col)[col].mean().reset_index()
-#     sns.barplot(data=means, x=target_col, y=col, palette="magma")
-#     plt.title(f"Average {col} per {target_col}")
-#     plt.xlabel(target_col)
-#     plt.ylabel(f"Average {col}")
-#     plt.xticks(rotation=45)
-#     plt.savefig(f"../EDA/plots/Numerical-vs-Target-bar-plots/{col}-mean-by-obesity-level.png", dpi=300, bbox_inches="tight")
-#     plt.show()
+for col in num_cols:
+    plt.figure(figsize=(8,5))
+    means = df.groupby(target_col)[col].mean().reset_index()
+    sns.barplot(data=means, x=target_col, y=col, palette="magma")
+    plt.title(f"Average {col} per {target_col}")
+    plt.xlabel(target_col)
+    plt.ylabel(f"Average {col}")
+    plt.xticks(rotation=45)
+    plt.savefig(f"../EDA/plots/Numerical-vs-Target-bar-plots/{col}-mean-by-obesity-level.png", dpi=300, bbox_inches="tight")
+    plt.show()
 
 # =====================================================
-# 9️⃣ CHECK MULTICOLLINEARITY (VIF)
+# CHECK MULTICOLLINEARITY (VIF)
 # =====================================================
 
-# from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-# print("\n===== VIF VALUES =====")
-# vif_data = pd.DataFrame()
-# vif_data["Feature"] = num_cols
-# vif_data["VIF"] = [variance_inflation_factor(df[num_cols].values, i) for i in range(len(num_cols))]
-# print(vif_data)
+print("\n===== VIF VALUES =====")
+vif_data = pd.DataFrame()
+vif_data["Feature"] = num_cols
+vif_data["VIF"] = [variance_inflation_factor(df[num_cols].values, i) for i in range(len(num_cols))]
+print(vif_data)
 
 # =====================================================
 # 🔟 FINAL CLEAN SUMMARY
@@ -208,7 +207,7 @@ print("Duplicates:", df.duplicated().sum())
 df_fe = df.copy()
 
 # ------------------------------------------
-# 1️⃣ FEATURE: BMI
+#  FEATURE: BMI
 # ------------------------------------------
 if "Weight" in df.columns and "Height" in df.columns:
     df_fe["BMI"] = df["Weight"] / (df["Height"]**2)
@@ -238,7 +237,7 @@ if "Weight" in df.columns and "Height" in df.columns:
 
 
 # ------------------------------------------
-# 5️⃣ CORRELATION HEATMAP (After FE)
+# CORRELATION HEATMAP (After FE)
 # ------------------------------------------
 
 plt.figure(figsize=(12,8))
@@ -255,7 +254,7 @@ print("Feature Engineering + Plots Completed!")
 
 
 # =====================================================
-# 🔥 Correlation Between Target & All Other Columns
+# Correlation Between Target & All Other Columns
 # =====================================================
 
 
